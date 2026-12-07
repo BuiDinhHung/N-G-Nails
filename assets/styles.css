@@ -51,7 +51,6 @@ em,i{font-family:var(--serif);font-style:italic}
 .nav.is-solid::after{transform:scaleX(1)}
 .nav__logo{font:500 1.75rem/1 var(--serif);margin-right:auto;transition:opacity .4s;white-space:nowrap;padding:10px 0}
 .nav__logo i{color:var(--gold-ink)}
-.home .nav:not(.is-solid):not(.is-open) .nav__logo{opacity:0;visibility:hidden}
 .nav__links{display:flex;gap:36px}
 .nav__links a{position:relative;padding:12px 0}
 .nav__links a::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:100%;transition:transform .45s var(--ease)}
@@ -398,7 +397,7 @@ html:not(.js) .strip__track,.no-pin .strip__track{width:auto;overflow-x:auto}
 /* ── Schwarz & Gold ─────────────────────────── */
 /* Goldfolie */
 h1 em,h2 em,h3 em,.hero__mark i,.foot__mark i,.nav__logo i,.care__steps em{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent!important;padding:.1em .1em .1em .04em;margin:-.1em -.1em -.1em -.04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.offer em,.book h2 em,.foot__mark i,.nav:not(.is-solid) .nav__logo i{background-image:var(--foil-light)!important}
+.offer em,.book h2 em,.foot__mark i,.nav.is-open .nav__logo i{background-image:var(--foil-light)!important}
 
 /* Hero: helle Seide, schwarze Seide, goldene Kante */
 .hero__black{position:absolute;inset:0;background:url(img/seide-schwarz.webp) 70% 40%/cover;clip-path:url(#hero-curve)}
@@ -607,3 +606,10 @@ tbody tr:hover{background-size:100% 2px,100% 1px}
 .menu,.care,.studio{overflow:clip}
 .finger .nailclip{animation:hover 3.6s ease-in-out infinite alternate}
 .finger--1 .nailclip{animation-delay:-.8s}.finger--2 .nailclip{animation-delay:-1.6s}.finger--3 .nailclip{animation-delay:-2.4s}.finger--4 .nailclip{animation-delay:-3.2s}
+
+/* Logo */
+.nav__logo{display:flex;align-items:center;gap:12px;padding:6px 0}
+.nav__logo img{height:46px;width:auto;transition:transform .6s var(--ease)}
+.nav__logo:hover img{transform:rotate(-6deg) scale(1.06)}
+.foot__mark img{display:inline-block;height:1.02em;width:auto;vertical-align:-.16em;margin-right:.2em}
+@media(max-width:799px){.nav__logo img{height:40px}.foot__mark{font-size:16vw}}
