@@ -36,7 +36,7 @@ const navLinks = (base) => pages.map(([id, t]) => `<a href="${base}#${id}">${t}<
 const header = (base) => `
 <a class="skip" href="#main">Zum Inhalt</a>
 <header class="nav" data-nav>
-  <a class="nav__logo" href="${base || '#top'}" aria-label="${name}, Startseite">N<i>&amp;</i>G Nails</a>
+  <a class="nav__logo" href="${base || '#top'}" aria-label="${name}, Startseite"><img src="assets/emblem.svg" width="140" height="208" alt=""><span>N<i>&amp;</i>G Nails</span></a>
   <nav class="nav__links" aria-label="Hauptnavigation">${navLinks(base)}</nav>
   <a class="nav__wa" href="${wa}" ${ext} aria-label="Termin per WhatsApp">${icon.wa}<span>WhatsApp</span></a>
   <button class="nav__burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
@@ -54,7 +54,7 @@ const footer = (base) => `
     <p><a href="${salon.phoneLink}">${salon.phone}</a><br><a href="${wa}" ${ext}>WhatsApp ${salon.whatsapp}</a><br><a href="${salon.instagram}" ${ext}>Instagram ${salon.instagramName}</a></p>
     <nav aria-label="Fußnavigation">${navLinks(base)}</nav>
   </div>
-  <p class="foot__mark" aria-hidden="true">N<i>&amp;</i>G Nails</p>
+  <p class="foot__mark" aria-hidden="true"><img src="assets/emblem-gold.svg" width="140" height="208" alt="" loading="lazy">N<i>&amp;</i>G Nails</p>
   <div class="foot__legal"><span>${esc(salon.copyright)}</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
 </footer>
 <div class="dock" data-dock><a class="dock__wa" href="${wa}" ${ext}>${icon.wa} Termin per WhatsApp</a><a class="dock__tel" href="${salon.phoneLink}" aria-label="Anrufen: ${salon.phone}">${icon.tel}</a></div>`;
@@ -213,7 +213,7 @@ const lightbox = '<dialog class="box" aria-label="Bildansicht"><button class="bo
 
 const jsonld = () => JSON.stringify({
   '@context': 'https://schema.org', '@type': 'NailSalon', name: salon.name, telephone: salon.phoneLink.slice(4),
-  ...(salon.siteUrl && { url: salon.siteUrl, image: `${salon.siteUrl}/assets/img/og.jpg` }),
+  ...(salon.siteUrl && { url: salon.siteUrl, logo: `${salon.siteUrl}/assets/logo.png`, image: `${salon.siteUrl}/assets/img/og.jpg` }),
   address: { '@type': 'PostalAddress', streetAddress: salon.street, postalCode: salon.zip, addressLocality: salon.city, addressCountry: 'DE' },
   hasMap: salon.maps, sameAs: [salon.instagram],
   openingHoursSpecification: hours.map((h) => {
@@ -234,7 +234,7 @@ export const page = ({ title, description, body, home = false, path = '' }) => {
 ${home ? '' : '<meta name="robots" content="noindex">'}
 <meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${salon.siteUrl ? salon.siteUrl + '/' : ''}assets/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
 ${salon.siteUrl ? `<link rel="canonical" href="${salon.siteUrl}/${path}">` : ''}
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-48.png" sizes="48x48" type="image/png"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/styles.css">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.ng)document.documentElement.classList.add('seen');sessionStorage.ng=1}catch(e){}</script>
