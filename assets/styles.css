@@ -613,3 +613,14 @@ tbody tr:hover{background-size:100% 2px,100% 1px}
 .nav__logo:hover img{transform:rotate(-6deg) scale(1.06)}
 .foot__mark img{display:inline-block;height:1.02em;width:auto;vertical-align:-.16em;margin-right:.2em}
 @media(max-width:799px){.nav__logo img{height:40px}.foot__mark{font-size:16vw}}
+
+/* Angebot im Hero */
+.deal{position:relative;display:flex;align-items:stretch;width:min(100%,430px);border-radius:20px;overflow:hidden;background:var(--black);border:2px solid var(--gold);color:#FFF8E8;text-align:left;animation:deal 2.2s 2s ease-out infinite;transition:translate .6s var(--ease)}
+.deal:hover{translate:0 -3px}
+.deal>span{flex:1;align-self:center;padding:16px 10px 18px 20px;font:500 clamp(1.3rem,6vw,1.75rem)/1.05 var(--serif)}
+.deal>span small{display:block;margin-bottom:6px;font:400 .875rem/1.2 Hanken,sans-serif;color:#E3BE6C}
+.deal b{display:flex;align-items:baseline;gap:6px;padding:18px 18px 20px;background:linear-gradient(100deg,#D0A750,#F9E9B4 55%,#D0A750);color:#16130F;font:600 clamp(2.5rem,12vw,3.4rem)/1 var(--serif);font-variant-numeric:lining-nums;white-space:nowrap;align-items:center}
+.deal b small{font:500 1rem/1 Hanken,sans-serif}
+.deal::after{content:"";position:absolute;inset:-20% auto -20% 0;width:30%;background:linear-gradient(90deg,transparent,#fffbe9b0,transparent);transform:translateX(-160%) skewX(-18deg);animation:gleam 4s 2.5s ease-in-out infinite}
+@keyframes deal{0%{box-shadow:0 18px 40px -16px #6b4a12cc,0 0 0 0 #d0a750cc}65%,100%{box-shadow:0 18px 40px -16px #6b4a12cc,0 0 0 18px #d0a75000}}
+@media(max-width:799px){.hero__cta{gap:22px}}
