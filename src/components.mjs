@@ -78,7 +78,7 @@ export const hero = () => `
     <p class="hero__mark" aria-hidden="true">N<i>&amp;</i>G Nails</p>
     <h1>Ihre Nägel. Ihre <em>Signatur.</em></h1>
     <p class="hero__text">Nagelstudio in Köln-Dellbrück. Mit ruhiger Hand, feinem Pinsel und viel Liebe zum Detail.</p>
-    <div class="hero__cta"><a class="btn" href="${wa}" ${ext}>${icon.wa}Termin per WhatsApp</a><a class="deal" href="#angebot"><span><small>Unser Angebot für</small> Schüler &amp; Studenten</span> <b><small>ab</small> 25&nbsp;€</b></a></div>
+    <div class="hero__cta"><a class="btn" href="${wa}" ${ext}>${icon.wa}Termin per WhatsApp</a><a class="deal" href="#angebot"><span>Schüler &amp; Studenten</span> <b>ab 25&nbsp;€</b></a></div>
   </div>
 </section>`;
 
